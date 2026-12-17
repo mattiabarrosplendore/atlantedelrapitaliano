@@ -259,11 +259,11 @@ function drawCities(reg,vb){
       {x:p[0],y:p[1]+r+gap+fs*0.8,anchor:'middle',rect:[p[0]-w/2,p[1]+r+gap,p[0]+w/2,p[1]+r+gap+h]}
     ];
     const c=cands.find(c=>fits(c.rect));
-    if(c){placed.push(c.rect);const tx=document.createElementNS(ns,'text');tx.setAttribute('class','clbl');tx.setAttribute('x',c.x);tx.setAttribute('y',c.y);tx.setAttribute('font-size',fs);tx.setAttribute('text-anchor',c.anchor);tx.setAttribute('stroke','var(--bg)');tx.setAttribute('stroke-width',3*upp);tx.setAttribute('paint-order','stroke');tx.setAttribute('stroke-linejoin','round');tx.textContent=it.city;tx.style.cursor='pointer';tx.addEventListener('click',ev=>{ev.stopPropagation();openChips(reg,it.city);});it.label=tx;}});
+    if(c){placed.push(c.rect);const tx=document.createElementNS(ns,'text');tx.setAttribute('class','clbl');tx.setAttribute('x',c.x);tx.setAttribute('y',c.y);tx.setAttribute('font-size',fs);tx.setAttribute('text-anchor',c.anchor);tx.setAttribute('stroke','var(--bg)');tx.setAttribute('stroke-width',2.5*upp);tx.setAttribute('paint-order','stroke');tx.setAttribute('stroke-linejoin','round');tx.textContent=it.city;tx.style.cursor='pointer';tx.addEventListener('click',ev=>{ev.stopPropagation();openChips(reg,it.city);});it.label=tx;}});
   items.forEach(it=>g.appendChild(it.hit));
   items.forEach(it=>g.appendChild(it.dot));
   items.forEach(it=>{if(it.label)g.appendChild(it.label);});
-  const hl=document.createElementNS(ns,'text');hl.setAttribute('class','clbl');hl.setAttribute('font-size',fs);hl.setAttribute('text-anchor','start');hl.setAttribute('stroke','var(--bg)');hl.setAttribute('stroke-width',3*upp);hl.setAttribute('paint-order','stroke');hl.setAttribute('stroke-linejoin','round');hl.style.display='none';hl.style.pointerEvents='none';g.appendChild(hl);
+  const hl=document.createElementNS(ns,'text');hl.setAttribute('class','clbl');hl.setAttribute('font-size',fs);hl.setAttribute('text-anchor','start');hl.setAttribute('stroke','var(--bg)');hl.setAttribute('stroke-width',2.5*upp);hl.setAttribute('paint-order','stroke');hl.setAttribute('stroke-linejoin','round');hl.style.display='none';hl.style.pointerEvents='none';g.appendChild(hl);
   const ovA=(a,b)=>{const xx=Math.min(a[2],b[2])-Math.max(a[0],b[0]),yy=Math.min(a[3],b[3])-Math.max(a[1],b[1]);return xx>0&&yy>0?xx*yy:0;};
   items.forEach(it=>{if(it.label)return;
     const p=it.p,w=it.w,h=fs;
@@ -280,7 +280,7 @@ function drawCities(reg,vb){
     it.hit.addEventListener('mouseenter',show);it.hit.addEventListener('mouseleave',hide);
     it.dot.addEventListener('mouseenter',show);it.dot.addEventListener('mouseleave',hide);});
 }
-function selectRegion(name){if(suppressTap)return;hideTip();current=name;back.style.display='inline-flex';chips.style.display='none';Object.entries(features).forEach(([n,el])=>{el.classList.toggle('sel',n===name);el.classList.toggle('dim',n!==name);});const vb=tVB(PRE.reg.find(r=>r.n===name).b);animVB(vb);setTimeout(()=>drawCities(name,vb),140);}
+function selectRegion(name){if(suppressTap)return;hideTip();current=name;back.style.display='inline-flex';chips.style.display='none';Object.entries(features).forEach(([n,el])=>{el.classList.toggle('sel',n===name);el.classList.toggle('dim',n!==name);});const vb=tVB(PRE.reg.find(r=>r.n===name).b);animVB(vb);setTimeout(()=>drawCities(name,vb),reduce?0:500);}
 function openChips(reg,city){
   if(suppressTap)return;
   const arts=DATA[reg][city];
