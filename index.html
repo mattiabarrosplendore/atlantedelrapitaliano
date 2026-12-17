@@ -198,7 +198,8 @@ function proj(lon,lat){return [PRE.proj.TX+PRE.proj.S*lon*D, PRE.proj.TY-PRE.pro
 function parseCSV(t){t=t.replace(/\r\n?/g,"\n");const rows=[];let f="",row=[],q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else{if(c==='"'){q=true;}else if(c===","){row.push(f);f="";}else if(c==="\n"){row.push(f);rows.push(row);row=[];f="";}else f+=c;}}if(f.length||row.length){row.push(f);rows.push(row);}if(!rows.length)return [];const head=rows.shift().map(h=>h.trim());return rows.filter(r=>r.some(x=>x.trim())).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||"").trim());return o;});}
 function splitList(s){return (s||"").split(";").map(x=>x.trim()).filter(Boolean);}
 function parseMember(s){const m=s.match(/^(.*?)\s*\(([^()]*)\)\s*$/);return m?[m[1].trim(),m[2].trim()]:[s];}
-function parseRelease(s){const m=s.match(/^(.*)\(([^()]*),\s*(\d{4})\)\s*$/);return m?[m[1].trim(),m[2].trim(),m[3]]:[s,"",""];}
+function parseRelease(s){let m=s.match(/^(.*)\(([^()]*),\s*(\d{4})\)\s*$/);if(m)return[m[1].trim(),m[2].trim(),m[3]];m=s.match(/^(.*)\((\d{4})\)\s*$/);if(m)return[m[1].trim(),"",m[2]];return[s,"",""];}
+function splitDisc(s){return splitList((s||"").replace(/(\d{4}\))\s*,\s*/g,"$1;"));}
 
 let DATA={}, CITYXY={}, INDEX=[], BYSLUG={};
 const fold=s=>(s||"").toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -213,7 +214,7 @@ function buildData(rows){
     const reg=canonReg(r.regione), city=r.citta.trim();
     (DATA[reg]=DATA[reg]||{});(DATA[reg][city]=DATA[reg][city]||[]);
     DATA[reg][city].push({nome:r.nome,tipo:r.tipo,attivita:r.attivita,bio:r.bio,crew:r.crew,
-      membri:splitList(r.membri).map(parseMember),disco:splitList(r.discografia).map(parseRelease),
+      membri:splitList(r.membri).map(parseMember),disco:splitDisc(r.discografia).map(parseRelease),
       ascolto:r.ascolto,discogs:r.discogs,wiki:r.wiki});
     const key=reg+"|"+city;
     if(!CITYXY[key]&&r.lat&&r.lon){const la=parseFloat(String(r.lat).replace(',','.')),lo=parseFloat(String(r.lon).replace(',','.'));if(isFinite(la)&&isFinite(lo))CITYXY[key]=proj(lo,la);}
