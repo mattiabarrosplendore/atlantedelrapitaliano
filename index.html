@@ -376,7 +376,7 @@ function goTo(it){
   if(!same)selectRegion(it.reg);
   setTimeout(()=>{openChips(it.reg,it.city);openCard(it.a,it.reg,it.city);},same?0:560);
 }
-function openFromHash(){const k=decodeURIComponent(location.hash.slice(1));const it=BYSLUG[k];if(it&&!(ov.classList.contains('show')))goTo(it);}
+function openFromHash(){const k=decodeURIComponent(location.hash.slice(1));const it=BYSLUG[k];if(it)goTo(it);}
 window.addEventListener('hashchange',openFromHash);
 
 /* ---------- Esc ---------- */
